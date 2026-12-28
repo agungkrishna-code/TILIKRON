@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 258" width="1280" height="258" role="img" aria-labelledby="title desc">
+  <title id="title">TILIKRON — Intelligence Across Time</title>
+  <desc id="desc">Logo Tilikron dalam jendela terminal, dengan grafik candlestick dekoratif dan perintah npm run dev.</desc>
+  <defs>
+    <clipPath id="window">
+      <rect x="1" y="1" width="1278" height="256" rx="16"/>
+    </clipPath>
+    <pattern id="grid" width="64" height="48" patternUnits="userSpaceOnUse">
+      <path d="M64 0H0V48" fill="none" stroke="#293e49" stroke-width="1.5" opacity=".66"/>
+    </pattern>
+    <linearGradient id="shade">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset=".58" stop-color="#0d1117" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#0d1117" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="area" x2="0" y2="1">
+      <stop stop-color="#31d9ae" stop-opacity=".17"/>
+      <stop offset="1" stop-color="#31d9ae" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="logo" x2=".38" y2="1">
+      <stop stop-color="#8cfce2"/>
+      <stop offset="1" stop-color="#2bc49a"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#window)">
+    <rect width="1280" height="258" fill="#0d1117"/>
+    <rect width="1280" height="48" fill="#151b23"/>
+    <path d="M0 47.5H1280" stroke="#2b3541"/>
+    <circle cx="31" cy="24" r="6.5" fill="#ef7785"/>
+    <circle cx="54" cy="24" r="6.5" fill="#f0c274"/>
+    <circle cx="77" cy="24" r="6.5" fill="#42cda7"/>
+    <g font-family="Consolas, 'Liberation Mono', monospace" font-size="19">
+      <text x="117" y="30" fill="#9bc1ff">~/tilikron</text>
+      <path d="M245 17l7 7-7 7" stroke="#62eac4" stroke-width="3" fill="none"/>
+      <text x="270" y="30" fill="#dce5f0">npm run dev</text>
+      <text x="1248" y="30" text-anchor="end" fill="#a5b4c7">127.0.0.1</text>
+      <path d="M1115 29h18m-9-3v3m-7-12h14v9h-14z" stroke="#8fa5bb" stroke-width="1.7" fill="none"/>
+    </g>
+
+    <!-- The chart is an illustration, independent of the market data in the demo. -->
+    <rect x="596" y="48" width="684" height="210" fill="url(#grid)"/>
+    <path d="M596 212C635 216 655 160 725 169S811 203 870 164 930 103 1008 145 1123 104 1190 112 1240 81 1280 88V258H570Z" fill="url(#area)"/>
+    <path d="M596 212C635 216 655 160 725 169S811 203 870 164 930 103 1008 145 1123 104 1190 112 1240 81 1280 88" fill="none" stroke="#6189c6" stroke-width="2" opacity=".78"/>
+    <path d="M596 89H1280M1216 48V258" stroke="#64edc4" stroke-width="1.4" stroke-dasharray="4 6" opacity=".47"/>
+    <g stroke="#46e1b4" fill="none">
+      <path stroke-width="2" d="M608 166V205M640 166V200M656 143V192M688 149V171M704 117V166M720 112V142M768 145V168M800 163V184M832 149V200M848 132V181M864 123V157M896 133V163M912 109V149M928 98V130M976 116V148M1024 147V173M1040 128V170M1072 105V149M1088 98V134M1104 80V120M1136 91V115M1152 79V104M1200 95V138M1216 76V119"/>
+      <path stroke-width="9" d="M608 198V180M640 191V176M656 176V151M688 165V153M704 153V134M720 134V127M768 163V154M800 177V168M832 191V165M848 165V146M864 146V135M896 150V141M912 141V115M928 115V102M976 136V129M1024 164V154M1040 154V133M1072 143V121M1088 121V112M1104 112V92M1136 105V99M1152 99V85M1200 124V110M1216 110V89"/>
+    </g>
+    <g stroke="#ef7987" fill="none">
+      <path stroke-width="2" d="M624 168V205M672 145V176M736 114V159M752 133V173M784 147V189M816 165V205M880 125V156M944 85V126M960 101V141M992 118V154M1008 138V178M1056 130V154M1120 82V120M1168 81V115M1184 86V131"/>
+      <path stroke-width="9" d="M624 180V191M672 151V165M736 127V144M752 144V163M784 154V177M816 168V191M880 135V150M944 102V116M960 116V136M992 129V147M1008 147V164M1056 133V143M1120 92V105M1168 85V103M1184 103V124"/>
+    </g>
+    <path d="M608 258v-32m16 32v-14m16 14v-18m16 18v-25m16 25v-29m16 29v-12m16 12v-41m16 41v-18m16 18v-22m16 22v-31m16 31v-18m16 18v-33m16 33v-14m16 14v-21m16 21v-38m16 38v-52m16 52v-26m16 26v-18m16 18v-22m16 22v-42m16 42v-39m16 39v-23m16 23v-27m16 27v-13m16 13v-21m16 21v-28m16 28v-26m16 26v-41m16 41v-13m16 13v-29m16 29v-12m16 12v-32m16 32v-14m16 14v-16m16 16v-19m16 19v-13m16 13v-24m16 24v-16m16 16v-45m16 45v-30" stroke="#559baf" stroke-width="9" opacity=".2"/>
+    <rect x="596" y="48" width="200" height="210" fill="url(#shade)"/>
+    <circle cx="1216" cy="89" r="12" fill="#6afbd3" opacity=".18"/>
+    <circle cx="1216" cy="89" r="5" fill="#a6ffe8"/>
+
+    <!-- Original monogram and outlined wordmark -->
+    <path transform="translate(50 85) scale(2.78)" fill="url(#logo)" d="M1 3h30l-4 6H1zM3 12h10v17l-6-4v-7H3zm13 0h11l-4 6h-1v7l-6 4z"/>
+    <g fill="#f2f6fc" transform="translate(163 100)">
+      <path d="M0 0H46V11H29V58H17V11H0Z"/>
+      <path d="M60 0H72V58H60Z"/>
+      <path d="M91 0H103V47H130V58H91Z"/>
+      <path d="M145 0H157V58H145Z"/>
+      <path d="M176 0H188V26L210 0H225L202 27L226 58H211L194 36L188 43V58H176Z"/>
+      <path fill-rule="evenodd" d="M239 0H269Q286 0 286 17V21Q286 33 275 37L289 58H275L262 39H251V58H239ZM251 11V28H266Q274 28 274 21V18Q274 11 266 11Z"/>
+      <path fill-rule="evenodd" d="M322 -1H331Q352 -1 352 21V37Q352 59 331 59H322Q301 59 301 37V21Q301 -1 322 -1ZM323 10Q313 10 313 21V37Q313 48 323 48H330Q340 48 340 37V21Q340 10 330 10Z"/>
+      <path d="M369 0H381L406 37V0H418V58H406L381 21V58H369Z"/>
+      <path fill="#63e9c0" d="M432 49H465V58H432Z"/>
+    </g>
+    <text x="163" y="206" font-family="Consolas, 'Liberation Mono', monospace" font-size="25" letter-spacing="1.35" fill="#b2c3d7">Intelligence Across Time</text>
+  </g>
+  <rect x="1" y="1" width="1278" height="256" rx="16" fill="none" stroke="#2b3541" stroke-width="2"/>
+</svg>

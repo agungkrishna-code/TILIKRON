@@ -1,0 +1,122 @@
+.notebook {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  gap: 20px;
+  min-height: 430px;
+}
+.notebook aside,
+.notePaper {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.notebook aside {
+  max-height: 65dvh;
+  overflow: auto;
+  padding-right: 12px;
+  border-right: 1px solid var(--line);
+}
+.notebook aside > * {
+  flex: none;
+}
+.saved {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+}
+.saved small {
+  display: block;
+  padding-top: 5px;
+}
+.notePaper textarea {
+  flex: 1;
+  min-height: 220px;
+  padding: 16px;
+  line-height: 1.8;
+}
+.notePaper h1,
+.prose {
+  overflow-wrap: anywhere;
+}
+.prose {
+  line-height: 1.75;
+}
+.prose p,
+.prose h2,
+.prose h3 {
+  margin-bottom: 12px;
+}
+.notePaper pre {
+  overflow: auto;
+  max-height: 320px;
+  font-size: 11px;
+}
+.freeze {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 12px;
+  border: 1px solid var(--line);
+}
+@media (max-width: 660px) {
+  .notebook {
+    grid-template-columns: 1fr;
+  }
+  .notebook aside {
+    max-height: 200px;
+    border: 0;
+    padding: 0;
+  }
+  .notePaper textarea {
+    min-height: 160px;
+  }
+}
+@media print {
+  body:has(.notebook) > *:not(:has(.notebook)),
+  .notebook aside,
+  .modalTitle,
+  .notePaper button,
+  .notePaper details {
+    display: none !important;
+  }
+  html,
+  body,
+  .modal,
+  .modalBody,
+  .notebook,
+  .notePaper {
+    position: static !important;
+    display: block !important;
+    transform: none !important;
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    width: auto !important;
+    background: white !important;
+    color: #101317 !important;
+  }
+  .notePaper * {
+    color: #101317 !important;
+  }
+  .notePaper h1 {
+    margin: 20pt 0;
+  }
+  .prose {
+    margin: 20pt 0;
+  }
+}
+.prose {
+  max-width: 100%;
+  overflow: auto;
+}
+.prose td,
+.prose th {
+  white-space: normal;
+}
+.prose tr {
+  break-inside: avoid;
+}

@@ -1,0 +1,49 @@
+{
+  "name": "tilikron",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Tilikron Terminal • Intelligence Across Time",
+  "workspaces": [
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=24.14.0"
+  },
+  "scripts": {
+    "dev": "tsx scripts/serve.ts",
+    "build": "npm run typecheck && vite build && esbuild apps/api/src/main.ts --bundle --platform=node --target=node24 --packages=external --alias:@shared=./packages/shared --format=esm --outfile=dist/main.mjs",
+    "start": "node dist/main.mjs",
+    "lint": "eslint apps packages scripts tests",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "vite build && playwright test",
+    "profile": "tsx scripts/profile.ts",
+    "verify:upstream": "node scripts/verify-upstream.ts",
+    "test:parity": "node apps/api/src/quant/audit.ts",
+    "check:sources": "tsx scripts/check-sources.ts",
+    "db:migrate": "tsx scripts/migrate.ts",
+    "mcp": "tsx apps/api/src/mcp.ts"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/ws": "^8.18.2",
+    "@vitejs/plugin-react": "^6.4.0",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "jsdom": "^31.3.0",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

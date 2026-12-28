@@ -1,0 +1,70 @@
+.preferences {
+  display: grid;
+  grid-template-columns: 172px 1fr;
+  min-height: 400px;
+  gap: 18px;
+}
+.prefTabs,
+.prefBody,
+.alertForm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.prefTabs {
+  gap: 4px;
+  border-right: 1px solid var(--line);
+  padding-right: 12px;
+}
+.prefTabs button {
+  text-align: left;
+  justify-content: flex-start;
+}
+.prefBody {
+  padding: 4px 8px;
+}
+.prefBody details {
+  border-top: 1px solid var(--line);
+  padding: 8px 0;
+  font-size: 12px;
+}
+.prefBody summary {
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+}
+.prefBody select {
+  max-width: 62%;
+}
+.alertForm label,
+.alertForm input {
+  width: 100%;
+  min-width: 0;
+}
+.alertRow {
+  padding-block: 12px;
+  border-block: 1px solid var(--line);
+}
+.prefBody h3 {
+  margin-top: 12px;
+}
+@media (max-width: 700px) {
+  .preferences {
+    display: block;
+  }
+  .prefTabs {
+    overflow: auto;
+    flex-direction: row;
+    border: 0;
+  }
+  .prefBody {
+    padding: 12px 2px;
+  }
+  .prefBody p {
+    overflow-wrap: anywhere;
+  }
+}
+.prefTabs button {
+  flex: none;
+}

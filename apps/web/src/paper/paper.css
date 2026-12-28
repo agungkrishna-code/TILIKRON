@@ -1,0 +1,837 @@
+.sim-root {
+  height: 100%;
+  overflow: auto;
+  min-width: 0;
+  padding: 18px clamp(14px, 2vw, 32px) 24px;
+  background: var(--bg);
+}
+.sim-root :is(h1, h2, h3, p),
+.sim-receipt p {
+  margin: 0;
+}
+.sim-root :is(h1, h2, h3) {
+  font-weight: 600;
+  line-height: 1.4;
+}
+.sim-root h1 {
+  font-size: 22px;
+  letter-spacing: -0.03em;
+}
+.sim-root h2 {
+  font-size: 15px;
+}
+.sim-root h3,
+.sim-ticket label,
+.sim-setup label {
+  font-size: 13px;
+  font-weight: 500;
+}
+.sim-root small,
+.sim-time,
+.sim-caption,
+.sim-empty {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.sim-root b,
+.sim-receipt b {
+  font-weight: 500;
+}
+.sim-root button,
+.sim-receipt button {
+  cursor: pointer;
+}
+.sim-root button:disabled,
+.sim-receipt button:disabled {
+  cursor: not-allowed;
+  opacity: 0.52;
+}
+.sim-root .btn,
+.sim-receipt .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.sim-top,
+.sim-grid {
+  max-width: 1550px;
+  margin: 0 auto;
+  min-width: 0;
+}
+.sim-top,
+.sim-bar,
+.sim-label,
+.sim-toolbar,
+.sim-line,
+.sim-presets,
+.sim-order-kinds,
+.sim-ledger-tabs,
+.sim-jump {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sim-top,
+.sim-bar,
+.sim-line,
+.sim-presets {
+  justify-content: space-between;
+}
+.sim-top {
+  flex-wrap: wrap;
+  position: sticky;
+  top: -18px;
+  z-index: 3;
+  background: var(--bg);
+  padding: 9px 0;
+  margin-top: -9px;
+  margin-bottom: 7px;
+}
+.sim-label {
+  gap: 12px;
+}
+.sim-label > span {
+  padding: 3px 6px;
+  color: var(--warn);
+  border: 1px solid color-mix(in srgb, var(--warn) 35%, transparent);
+  border-radius: 4px;
+  font: 500 10px/1.15 var(--mono);
+  letter-spacing: 0.06em;
+}
+.sim-toggle {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.sim-toggle button {
+  display: block;
+  text-align: center;
+  flex: 1;
+  padding: 5px 12px;
+  min-height: 26px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 4px;
+}
+.sim-toggle button[aria-pressed='true'],
+.sim-toggle button:hover {
+  background: var(--soft);
+  color: var(--accent);
+}
+.sim-toolbar select {
+  max-width: 100%;
+  width: 232px;
+  height: 34px;
+  padding: 0 8px;
+}
+.sim-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(320px, 27vw, 380px);
+  gap: 16px;
+  align-items: start;
+}
+.sim-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  min-width: 0;
+}
+.sim-panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  min-width: 0;
+}
+.sim-balance {
+  display: grid;
+  grid-template-columns: minmax(190px, 1fr) minmax(260px, 1fr);
+  align-items: center;
+  gap: 20px;
+  padding: 20px 22px;
+  border-bottom: 1px solid var(--line);
+}
+.sim-balance h2 {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+.sim-total {
+  font-size: clamp(23px, 2.1vw, 32px);
+  line-height: 1.45;
+  margin: 4px 0;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+  font-weight: 500;
+}
+.sim-total span {
+  font-size: 14px;
+  color: var(--muted);
+  letter-spacing: 0;
+}
+.sim-profit {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.sim-profit small {
+  font-family: inherit;
+  margin-left: 8px;
+  font-size: 11px;
+}
+.sim-funds {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px 20px;
+}
+.sim-funds > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  overflow-wrap: anywhere;
+}
+.sim-funds b {
+  font-size: 14px;
+}
+.sim-distribution {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(244px, 1fr);
+}
+.sim-chart,
+.sim-alloc {
+  min-width: 0;
+  padding: 17px 22px 16px;
+}
+.sim-chart {
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+}
+.sim-curve {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+.sim-axis {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 9px 0 6px;
+  font-size: 11px;
+  color: var(--muted);
+  text-align: right;
+  overflow-wrap: anywhere;
+  max-width: 35%;
+}
+.sim-chart svg {
+  flex: 1 1 auto;
+  width: 0;
+  height: 116px;
+  display: block;
+  min-width: 0;
+}
+.sim-chart small {
+  font-size: 11px;
+}
+.sim-chart-value {
+  font-size: 12px;
+  color: var(--muted);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.sim-initial {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 100px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.55;
+  padding: 16px 0;
+}
+.sim-initial svg {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  color: var(--dim);
+}
+.sim-initial span {
+  max-width: 260px;
+}
+.sim-alloc .sim-bar b {
+  font: 11px var(--mono);
+}
+.sim-meter {
+  height: 6px;
+  background: var(--hover);
+  margin: 14px 0 11px;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.sim-meter > span {
+  display: block;
+  background: var(--accent);
+  height: 100%;
+  opacity: 0.86;
+}
+.sim-line {
+  font-size: 12px;
+  line-height: 1.5;
+  gap: 10px;
+}
+.sim-line > span {
+  color: var(--muted);
+  flex-shrink: 0;
+  max-width: 60%;
+}
+.sim-line > b {
+  font: 500 12px/1.5 var(--mono);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.sim-alloc .sim-line + .sim-line {
+  margin-top: 7px;
+}
+.sim-holdings {
+  overflow: hidden;
+}
+.sim-ledger-tabs {
+  gap: 22px;
+  border-bottom: 1px solid var(--line);
+  padding: 0 18px;
+  overflow: auto;
+}
+.sim-ledger-tabs button,
+.sim-order-kinds button {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  height: 43px;
+  padding: 0 1px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  white-space: nowrap;
+  background: transparent;
+}
+.sim-ledger-tabs button:hover,
+.sim-order-kinds button:hover {
+  color: var(--text);
+}
+.sim-ledger-tabs button[aria-pressed='true'],
+.sim-order-kinds button[aria-pressed='true'] {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+}
+.sim-ledger-tabs span {
+  margin-left: 6px;
+  color: var(--dim);
+  font-size: 11px;
+}
+.sim-ledger-tabs [aria-pressed='true'] span {
+  color: var(--accent);
+}
+.sim-root .sim-empty {
+  padding: 38px 18px;
+  text-align: center;
+}
+.sim-scroll {
+  overflow: auto;
+  max-height: 440px;
+}
+.sim-root table {
+  font-variant-numeric: tabular-nums;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.sim-root :is(td, th) {
+  text-align: right;
+  vertical-align: middle;
+  padding: 10px 12px;
+  white-space: nowrap;
+}
+.sim-root th {
+  font-weight: 500;
+  color: var(--muted);
+  background: var(--raised);
+  font-size: 11px;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.sim-root td {
+  font-family: var(--mono);
+  border-top: 1px solid var(--line);
+}
+.sim-root :is(td, th):first-child {
+  text-align: left;
+  padding-left: 18px;
+  font-family: inherit;
+}
+.sim-root td small {
+  display: block;
+  font-size: 11px;
+  font-family: inherit;
+}
+.sim-root td button {
+  font-size: 12px;
+}
+.sim-root tr:hover td {
+  background: var(--hover);
+}
+.sim-jump {
+  background: transparent;
+  text-align: left;
+  gap: 7px;
+  color: var(--text);
+}
+.sim-jump:hover {
+  color: var(--accent);
+}
+.sim-root .sim-caption {
+  padding: 12px 16px;
+  font-size: 11px;
+}
+.sim-pagination {
+  padding: 8px 14px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.sim-foot {
+  padding: 0 1px;
+  flex-wrap: wrap;
+}
+.sim-foot .btn {
+  font-size: 12px;
+}
+.sim-ticket {
+  padding: 18px;
+}
+.sim-venue {
+  color: var(--muted);
+  font-size: 12px;
+  text-align: right;
+}
+.sim-prices {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 0 4px;
+}
+.sim-prices b {
+  display: block;
+  font-size: 14px;
+  margin-top: 1px;
+  overflow-wrap: anywhere;
+}
+.sim-root .sim-icon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.sim-root .sim-icon:hover {
+  color: var(--text);
+  background: var(--hover);
+}
+.sim-root .sim-time {
+  font-size: 11px;
+}
+.sim-root .sim-warning,
+.sim-receipt .sim-warning,
+.sim-confirmation {
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.sim-warning {
+  color: var(--warn);
+}
+.sim-confirmation {
+  color: var(--accent);
+}
+.sim-ticket fieldset {
+  margin: 14px 0 0;
+  padding: 0;
+  min-width: 0;
+  border: none;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.sim-sides button {
+  height: 31px;
+  font-size: 13px;
+}
+.sim-order-kinds {
+  gap: 19px;
+  border-bottom: 1px solid var(--line);
+  margin-top: -5px;
+}
+.sim-order-kinds button {
+  height: 32px;
+  font-size: 12px;
+}
+.sim-ticket label,
+.sim-setup label {
+  display: grid;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 12px;
+  min-width: 0;
+}
+.sim-input {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--bg);
+  padding: 0 10px;
+}
+.sim-input:focus-within {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+.sim-input span {
+  font: 12px var(--mono);
+  color: var(--muted);
+}
+.sim-input input,
+.sim-costs input {
+  min-width: 0;
+  width: 100%;
+  height: 36px;
+  font: 14px var(--mono);
+  color: var(--text);
+}
+.sim-input input,
+.sim-input input:focus-visible {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  outline: 0;
+}
+.sim-presets {
+  gap: 6px;
+  margin-top: -5px;
+}
+.sim-presets .btn {
+  font: 11px var(--mono);
+  height: 28px;
+  padding: 0;
+  flex: 1;
+}
+.sim-explain {
+  font-size: 12px;
+  color: var(--muted);
+}
+.sim-explain summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 26px;
+  list-style: none;
+}
+.sim-explain summary::after {
+  content: '+';
+  margin-left: auto;
+  font: 14px var(--mono);
+}
+.sim-explain[open] summary::after {
+  content: '−';
+}
+.sim-explain summary:hover {
+  color: var(--text);
+}
+.sim-explain summary .mono {
+  font-size: 11px;
+  margin-left: auto;
+}
+.sim-explain p {
+  margin-top: 7px;
+  line-height: 1.55;
+}
+.sim-costs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+.sim-costs input {
+  padding: 5px 7px;
+}
+.sim-preview {
+  display: grid;
+  gap: 6px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.sim-preview .sim-line:last-child {
+  font-size: 13px;
+}
+.sim-preview .sim-line:last-child b {
+  font-size: 13px;
+}
+.sim-ticket .sim-submit {
+  width: 100%;
+  min-height: 36px;
+}
+.sim-disclosure {
+  margin-top: 12px;
+}
+.sim-setup {
+  display: grid;
+  gap: 13px;
+  max-width: 440px;
+  margin: 5vh auto 0;
+  padding: 24px;
+  line-height: 1.55;
+}
+.sim-setup > svg {
+  color: var(--accent);
+}
+.sim-setup h2 {
+  font-size: 18px;
+}
+.sim-setup > p {
+  color: var(--muted);
+}
+.sim-setup form,
+.sim-receipt {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+.sim-receipt .row {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+.sim-receipt .sim-danger {
+  color: var(--down);
+}
+.sim-receipt p {
+  line-height: 1.55;
+}
+.sim-receipt a {
+  color: var(--accent);
+}
+@media (max-width: 1120px) {
+  .sim-balance {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 16px;
+  }
+  .sim-funds {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .sim-funds b {
+    font-size: 13px;
+  }
+  .sim-chart,
+  .sim-alloc {
+    padding: 15px 14px;
+  }
+  .sim-chart .sim-bar {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+}
+@media (max-width: 935px) {
+  .sim-distribution {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sim-chart {
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+  }
+  .sim-funds {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .sim-grid {
+    gap: 12px;
+    grid-template-columns: minmax(0, 1fr) 300px;
+  }
+  .sim-ticket {
+    padding: 14px;
+  }
+}
+@media (max-width: 740px) {
+  .sim-root {
+    padding: 12px;
+  }
+  .sim-toolbar {
+    width: 100%;
+    gap: 6px;
+  }
+  .sim-toolbar select {
+    min-width: 0;
+    flex: 1;
+    height: 46px;
+    width: auto;
+    font-size: 12px;
+  }
+  .sim-toggle button {
+    min-height: 44px;
+    padding: 5px 10px;
+  }
+  .sim-grid,
+  .sim-main {
+    display: contents;
+  }
+  .sim-root {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .sim-top {
+    margin: 0;
+    padding-bottom: 8px;
+    top: -12px;
+    flex: none;
+  }
+  .sim-root .sim-scroll {
+    max-height: none;
+  }
+  .sim-root .sim-scroll table,
+  .sim-root .sim-scroll tbody {
+    display: block;
+    white-space: normal;
+  }
+  .sim-root .sim-scroll thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .sim-root .sim-scroll tr {
+    padding: 11px 14px;
+    display: grid;
+    gap: 5px;
+    border-bottom: 1px solid var(--line);
+  }
+  .sim-root .sim-scroll td {
+    padding: 0;
+    border: none;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .sim-root .sim-scroll td:first-child {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    color: var(--accent);
+    padding-bottom: 4px;
+  }
+  .sim-root .sim-scroll td[data-label] {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .sim-root .sim-scroll td[data-label]::before {
+    content: attr(data-label);
+    color: var(--muted);
+    font:
+      12px 'Inter Variable',
+      Arial,
+      sans-serif;
+    align-self: center;
+    text-align: left;
+  }
+  .sim-root .sim-scroll td .btn {
+    width: 100%;
+    margin: 5px 0;
+  }
+  .sim-root .sim-scroll .sim-jump {
+    padding: 0;
+  }
+  .sim-root .sim-jump small {
+    display: inline;
+    margin-left: 8px;
+  }
+  .sim-panel,
+  .sim-foot {
+    flex: none;
+  }
+  .sim-summary {
+    order: 1;
+    display: contents;
+  }
+  .sim-balance,
+  .sim-distribution {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    flex: none;
+    min-width: 0;
+  }
+  .sim-balance {
+    order: 1;
+    padding: 13px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sim-funds {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sim-total {
+    font-size: 25px;
+  }
+  .sim-trade {
+    order: 2;
+  }
+  .sim-holdings {
+    order: 3;
+  }
+  .sim-distribution {
+    order: 4;
+  }
+  .sim-foot {
+    order: 5;
+  }
+  .sim-root :is(button, .sim-icon, .sim-presets button, .sim-ticket .sim-submit, summary),
+  .sim-receipt button {
+    min-height: 44px;
+  }
+  .sim-root .sim-icon {
+    width: 44px;
+  }
+  .sim-root input {
+    height: 44px;
+    font-size: 16px;
+  }
+  .sim-ledger-tabs {
+    gap: 10px;
+    padding: 0 9px;
+    justify-content: space-between;
+  }
+  .sim-ledger-tabs button {
+    font-size: 12px;
+  }
+  .sim-ledger-tabs span {
+    margin-left: 4px;
+  }
+  .sim-setup {
+    margin-top: 12px;
+    padding: 18px;
+  }
+}

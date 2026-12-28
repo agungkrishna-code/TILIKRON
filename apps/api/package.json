@@ -1,0 +1,17 @@
+{
+  "name": "@tilikron/api",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@fastify/rate-limit": "^11.3.1",
+    "@fastify/static": "^11.0.0",
+    "@fastify/websocket": "^11.3.8",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "decimal.js": "^10.6.0",
+    "drizzle-orm": "^0.45.4",
+    "fastify": "^5.12.10",
+    "pino": "^10.4.0",
+    "ws": "^8.23.4",
+    "zod": "^4.6.7"
+  }
+}
